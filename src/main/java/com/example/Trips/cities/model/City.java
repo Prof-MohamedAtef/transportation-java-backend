@@ -1,58 +1,61 @@
 package com.example.Trips.cities.model;
 
+import java.util.ArrayList;
+import java.util.List;
+import com.example.Trips.locations.model.Location;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "cities")
 public class City {
-    private String id;
-    private String cityName;
-    private String cityPhoto;
 
-    // Getters and Setters
-    public String getId() {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "city_name")
+    private String city_name;
+
+    @Column(name = "city_photo")
+    private String city_photo;
+
+    @Column(name = "trip_price")
+    private Double trip_price;
+
+    @OneToMany(mappedBy = "city", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Location> locations = new ArrayList<>();
+
+    // Getters and setters
+
+    public Long getId() {
         return id;
     }
-
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
-
     public String getCityName() {
-        return cityName;
+        return city_name;
     }
-
     public void setCityName(String cityName) {
-        this.cityName = cityName;
+        this.city_name = cityName;
     }
-
     public String getCityPhoto() {
-        return cityPhoto;
+        return city_photo;
     }
-
     public void setCityPhoto(String cityPhoto) {
-        this.cityPhoto = cityPhoto;
+        this.city_photo = cityPhoto;
     }
-
-    @Override
-    public String toString() {
-        return "City{" +
-                "id='" + id + '\'' +
-                ", cityName='" + cityName + '\'' +
-                ", cityPhoto='" + cityPhoto + '\'' +
-                '}';
+    public Double getTripPrice() {
+        return trip_price;
     }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof City)) return false;
-
-        City city = (City) o;
-
-        if (!id.equals(city.id)) return false;
-        if (!cityName.equals(city.cityName)) return false;
-        return cityPhoto.equals(city.cityPhoto);
+    public void setTripPrice(Double tripPrice) {
+        this.trip_price = tripPrice;
     }
 }

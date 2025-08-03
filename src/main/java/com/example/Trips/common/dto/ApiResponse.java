@@ -1,4 +1,4 @@
-package com.example.Trips.responses;
+package com.example.Trips.common.dto;
 
 import java.util.List;
 
@@ -11,10 +11,10 @@ public class ApiResponse<T> {
     // Constructors
     public ApiResponse() {}
 
-    public ApiResponse(boolean success, int code, List<T> data, String message) {
+    public ApiResponse(boolean success, int code, List<T> data2, String message) {
         this.success = success;
         this.code = code;
-        this.data = data;
+        this.data = data2;
         this.message = message;
     }
 
